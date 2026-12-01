@@ -4,12 +4,13 @@ University project: **Golden Record - One Customer, One Truth**.
 Resolve duplicate customer rows into one golden record per person and link
 orders to the resulting master records through an old-ID-to-master-ID crosswalk.
 
-The first raw data export is complete. See the [raw data guide](docs/raw_data.md)
-for the source tables, column meanings, and first checks. The CSV files stay
-local in `data/raw/` and are excluded from Git.
+The raw export and repeated-ID check are complete. See the
+[raw data guide](docs/raw_data.md) for the source tables and first checks.
+The [customer preparation step](docs/customer_preparation.md) uses pandas to
+remove 8 exact copies, leaving 1,233 working records.
 
-Pipeline logic, dependencies, matching thresholds, field rules, and evaluation
-results remain to be implemented.
+The CSV files stay local in `data/` and are excluded from Git. Field cleaning,
+Splink matching, golden records, and precision/recall evaluation are still to do.
 
 ## Structure
 
@@ -22,9 +23,10 @@ aurimerge/
 |-- data/
 |   |-- raw/                 # Original customers.csv and orders.csv
 |   |-- review/              # Review queue, labelled pairs, merge decisions
-|   `-- output/              # Master records, crosswalk, resolved orders
+|   `-- output/              # Prepared customers and later final outputs
 |-- src/
-|   |-- standardise.py
+|   |-- check_customer_ids.py # Check repeated IDs in the raw customer file
+|   |-- standardise.py       # Load text and remove exact row copies
 |   |-- match.py
 |   |-- build_master.py
 |   |-- evaluate.py
@@ -32,6 +34,7 @@ aurimerge/
 |-- tests/
 |   `-- test_pipeline.py
 `-- docs/
+    |-- customer_preparation.md
     |-- mdm_policy.md
     |-- raw_data.md
     `-- quality_report.md
@@ -44,7 +47,7 @@ private storage.
 ## Planned workflow
 
 1. Place source files in `data/raw/` and keep those originals unchanged.
-2. Standardise customer values and score candidate duplicate pairs.
+2. Remove exact row copies, standardise values, and score candidate pairs.
 3. Export the review queue to `data/review/`. Keep the 100 labelled evaluation
    pairs separate from operational merge decisions and record each approver.
 4. Apply approved decisions and field survivorship rules to produce
@@ -68,9 +71,17 @@ every master field in `rules.yaml` and explain the rationale in the policy.
 
 ## Development
 
-Use a local Python virtual environment and add selected dependencies to
-`requirements.txt` as implementation begins. There is no runnable pipeline or
-test suite yet; the Python files identify each stage's intended responsibility.
+Use Python 3.11. From the project folder in PowerShell:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe src/check_customer_ids.py
+.\.venv\Scripts\python.exe src/standardise.py
+```
+
+The two scripts above work. The other pipeline stages and the test suite are
+still placeholders.
 
 Use synthetic customer data in committed tests. Logs and committed reports
 must contain aggregate counts and metrics without customer names, email

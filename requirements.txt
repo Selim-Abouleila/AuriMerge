@@ -1,2 +1,2 @@
-# Add and pin dependencies when implementing the pipeline.
-# Suggested stack: pandas, Splink with DuckDB, PyYAML, and pytest.
+# Used for loading customer data and removing exact copies.
+pandas==2.3.3

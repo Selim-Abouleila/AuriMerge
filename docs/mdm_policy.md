@@ -1,6 +1,16 @@
 # MDM policy
 
-Status: template. Complete this policy before merging customer records.
+Status: the exact-copy rule below is defined. Complete the remaining policy
+before merging different customer records.
+
+## Exact-copy rule
+
+Compare every column, including `customer_id`. When all values match, keep
+the first row in the raw file and remove the later copy from the working data.
+Keep every field value as it is. Rows with any different value stay separate.
+
+This rule is applied in `src/standardise.py`. The raw file stays unchanged.
+See [Customer preparation](customer_preparation.md) for the result.
 
 ## Ownership and approval
 

@@ -87,12 +87,34 @@ The tables have no primary key, unique key, or foreign key rules declared in
 the database. This means the database does not enforce unique IDs or valid
 customer links for these tables.
 
-Repeated IDs need investigation. The 8 extra customer rows do not mean there
-are exactly 8 duplicate people. One person may also appear under different IDs.
+The 8 extra customer rows do not tell us how many duplicate people exist.
+One person may also appear under different IDs.
 
 The exported row counts, column names, and different-ID counts match the
 database checks. File checksums also matched before and after the Docker copy,
 which confirms that the transfer did not change the files.
+
+## Repeated customer ID check
+
+We compared all 13 fields as saved in the CSV, without cleaning them.
+
+- 8 customer IDs appear twice.
+- All 8 pairs have the same values in every field.
+- 0 pairs have different values.
+
+The private review is saved in `data/review/customer_id_review.csv`.
+It lists each repeated ID, its row count, its source records, and the result.
+`source_records` counts data records from 1, after the header. `identical`
+means all fields match. `conflicting` means at least one field differs.
+
+To run this check again from the project folder:
+
+```powershell
+python src/check_customer_ids.py
+```
+
+The script replaces the review file. It leaves the raw file unchanged and
+prints only counts. This check does not find people who have different IDs.
 
 ## Link to the golden record
 
@@ -100,8 +122,8 @@ Orders refer to customers through `customer_id`. Later, the crosswalk will map
 each original customer ID to one `master_id`. We will use that crosswalk to add
 the correct master ID to orders while keeping their original customer ID.
 
-We need to investigate repeated customer IDs before building this mapping.
-The 14 orders with no matching customer are a separate issue to track.
+The repeated IDs above have no conflicting values. The 14 orders with no
+matching customer are a separate issue to track.
 
 ## Storage and privacy
 

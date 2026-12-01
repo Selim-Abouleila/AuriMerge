@@ -41,8 +41,8 @@ order. All field values and original customer IDs are preserved.
 The raw files stayed unchanged. The number of orders with no matching customer
 is still 14.
 
-The CSV files stay private and are ignored by Git. The script prints only
-counts and the output path. Code and documentation can be committed.
+The synthetic CSV files are included in the repository. The script prints
+only counts and the output path.
 
 The [data profile](data_profile.md) and [standardisation](standardisation.md)
 steps are complete. Matching with Splink comes next.

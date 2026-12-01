@@ -102,7 +102,7 @@ We compared all 13 fields as saved in the CSV, without cleaning them.
 - All 8 pairs have the same values in every field.
 - 0 pairs have different values.
 
-The private review is saved in `data/review/customer_id_review.csv`.
+The review is saved in `data/review/customer_id_review.csv`.
 It lists each repeated ID, its row count, its source records, and the result.
 `source_records` counts data records from 1, after the header. `identical`
 means all fields match. `conflicting` means at least one field differs.
@@ -125,16 +125,16 @@ the correct master ID to orders while keeping their original customer ID.
 The repeated IDs above have no conflicting values. The 14 orders with no
 matching customer are a separate issue to track.
 
-## Storage and privacy
+## Storage and logging
 
 Keep these two files unchanged in `data/raw/`. Save cleaned data and final
 results separately. The next step is to profile the customer fields: check
 missing values, formats, and possible duplicate records.
 
-The CSV files contain personal data. `.gitignore` excludes them from Git.
-Only the documentation and the `.gitkeep` folder placeholder are committed.
-A new clone of the repository will not include the CSV files. Team members
-must get them through approved private storage or export their own ShopFast kit.
+The ShopFast data is synthetic and approved for public sharing. The raw CSVs,
+working CSVs, and review CSVs are included in the repository. Model files and
+JSON helper files remain local. See the [README](../README.md) for the Git LFS
+download step for the large pair-score CSV.
 
 Use only totals and column names in logs and public reports. Do not include
 customer records, names, email addresses, phone numbers, or addresses.

@@ -51,7 +51,7 @@ From the project folder:
 ```
 
 The script saves counts in `data/review/customer_profile.csv`. It leaves the
-input files unchanged and prints no customer values. The CSV is ignored by Git.
+input files unchanged and prints no customer values. The CSV is tracked in Git.
 
 See the completed [standardisation guide](standardisation.md) for the cleaning
 rules and results. The original values are kept.

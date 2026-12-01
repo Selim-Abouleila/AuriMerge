@@ -28,7 +28,7 @@ estimates. Scores are estimates, not proof that two records are one person.
 
 ## Outputs
 
-| Private file | Contents |
+| File | Contents |
 | --- | --- |
 | `data/output/pair_scores.csv` | All 759,528 possible pairs, scores, and candidate flags |
 | `data/review/review_queue.csv` | 56 candidate pairs, sorted by score |
@@ -37,7 +37,9 @@ estimates. Scores are estimates, not proof that two records are one person.
 
 The dataset is small enough to score every pair. This lets us also review
 pairs that the candidate rules missed. The score file contains IDs and
-comparison flags, not copies of names or contact values. It still stays private.
+comparison flags, not copies of names or contact values. The CSV files are
+included in the repository. `pair_scores.csv` uses Git LFS; see the
+[download steps](../README.md). The model and JSON summary remain local.
 
 ## Run
 

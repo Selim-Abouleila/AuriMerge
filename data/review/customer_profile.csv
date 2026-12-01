@@ -1,0 +1,14 @@
+column,blank_values,outer_spaces,format_flags,ambiguous_dates,invalid_dates
+customer_id,0,0,,,
+first_name,0,26,0,,
+last_name,0,0,0,,
+email,48,9,19,,
+phone,30,0,887,,
+birth_date,0,0,172,51,0
+address,0,58,,,
+city,0,0,,,
+postal_code,0,0,,,
+country,36,41,296,,
+signup_date,0,0,302,96,0
+marketing_consent,0,0,0,,
+loyalty_tier,0,1,13,,

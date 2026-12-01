@@ -77,4 +77,5 @@ when labels are missing. Undefined metrics are saved as `null`.
 
 Next, follow the [human-check steps](labelling.md), resolve the unsure cases,
 and rerun evaluation. Update this report before presenting final accuracy.
-Original data is unchanged, and all private review files stay out of Git.
+Original data is unchanged. The synthetic review CSVs are included in the
+repository; the generated JSON report remains local.

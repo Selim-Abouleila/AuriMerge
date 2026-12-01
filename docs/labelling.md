@@ -34,7 +34,7 @@ details. Keep them unsure until a person checks the original values.
 
 ## Human check
 
-1. Open the private `data/review/human_review.csv`. It shows both original
+1. Open `data/review/human_review.csv`. It shows both original
    records and the initial labels, without model scores or split information.
 2. Start with the three `unsure` rows, then read both records for every pair.
    Confirm or change `label` and explain it in `reason`.
@@ -58,8 +58,10 @@ Labelling a pair is not approval to merge a customer group.
 - `blind_pair_cards.json`: comparison-only cards used by the AI reviewers.
 - `sampling_summary.json`: sampling counts, seed, and score-file fingerprint.
 
-These files are private and ignored by Git. `src/label_pairs.py` creates a new
-blank sample only when review files do not exist. `--reset` discards existing
-review files and labels; do not use it to continue a review.
+The CSV files are included in the repository. The JSON helper files remain
+local. Keep the included labels when continuing the review.
+`src/label_pairs.py` creates a new blank sample only when review files do not
+exist. `--reset` discards existing review files and labels; do not use it to
+continue a review.
 
 The [quality report](quality_report.md) explains the provisional metrics.

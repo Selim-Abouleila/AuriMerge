@@ -19,7 +19,7 @@ See [Customer preparation](customer_preparation.md) for the result.
 | Owner & Lead | Approve each customer group before a merge | To assign |
 | Steward | Review possible matches and explain the decision | To assign |
 | Custodian | Run the code and apply approved decisions | To assign |
-| Quality & Privacy | Check accuracy and protect private data | To assign |
+| Quality & Privacy | Check accuracy and keep customer values out of logs | To assign |
 
 Assign names before approving person merges. Save each decision in
 `data/review/merge_decisions.csv`, with the customer IDs, reason, reviewer,
@@ -70,6 +70,7 @@ original customer ID on orders and add the master ID through the crosswalk.
 
 ## Privacy
 
-Keep source data, review files, and outputs in private storage. Use synthetic
-fixtures in tests. Logs and committed reports contain only aggregate counts
-and metrics, with no customer PII or row dumps.
+The ShopFast data is synthetic and approved for public sharing. Source,
+review, and output CSVs are tracked in Git. Model and JSON helper files remain
+local. Use synthetic fixtures in tests. Logs and reports contain only aggregate
+counts and metrics, with no customer values or row dumps.

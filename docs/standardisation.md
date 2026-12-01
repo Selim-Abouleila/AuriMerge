@@ -54,6 +54,7 @@ After the setup steps in the [README](../README.md):
 
 Running the script again replaces the generated files. Checks cover uncertain
 dates, phone countries, original values, IDs, and repeatable output. The raw
-files stay unchanged. Logs show only summary counts. All data CSVs stay out of Git.
+files stay unchanged. Logs show only summary counts. The synthetic CSV files
+are included in the repository.
 
 The next step is covered in the [Splink matching guide](matching.md).

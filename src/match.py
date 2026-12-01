@@ -193,7 +193,7 @@ def main():
     print(f"All pairs scored: {summary['all_pairs']}")
     print(f"Candidate pairs for review: {summary['candidate_pairs']}")
     print(f"Unobserved or missing parameter values: {summary['missing_or_unobserved_parameter_values']}")
-    print("Saved the private review queue, pair scores, and model. No person merges performed.")
+    print("Saved the review queue, pair scores, and local model. No person merges performed.")
 
 
 if __name__ == "__main__":

@@ -16,7 +16,8 @@ The [Splink matcher](docs/matching.md) now produces 56 candidate pairs.
 The [100-pair AI-assisted review](docs/labelling.md) and
 [provisional quality report](docs/quality_report.md) are ready. Human label
 checks, approved person merges, and golden records are still to do.
-The CSV files stay local in `data/` and are excluded from Git.
+The ShopFast data is synthetic and approved for public sharing. The CSV files
+in `data/`, including the review labels, are included in this repository.
 
 ## Structure
 
@@ -25,6 +26,7 @@ aurimerge/
 |-- README.md
 |-- requirements.txt
 |-- .gitignore
+|-- .gitattributes           # Git LFS settings for the large score file
 |-- rules.yaml
 |-- data/
 |   |-- raw/                 # Original customers.csv and orders.csv
@@ -57,8 +59,16 @@ aurimerge/
 ```
 
 Empty data folders contain `.gitkeep` files so Git preserves the structure.
-Other contents of `data/` are ignored; store and share them through approved
-private storage.
+CSV files are tracked. Model files and JSON helper files remain local and are
+ignored by Git. The scripts create these helper files during a new run.
+
+The large `data/output/pair_scores.csv` uses Git LFS. With Git LFS installed,
+run these commands after cloning to download the full file:
+
+```powershell
+git lfs install
+git lfs pull
+```
 
 ## Planned workflow
 
@@ -98,23 +108,20 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m unittest discover -s tests -p "test_*.py"
 ```
 
-To create the first matching run and a blank review sample:
-
-```powershell
-.\.venv\Scripts\python.exe src/match.py
-.\.venv\Scripts\python.exe src/label_pairs.py
-```
-
-Sampling never chooses labels automatically and refuses to replace existing
-review files. Our initial AI labels were reviewed separately. Follow the
-[labelling guide](docs/labelling.md) to check them, then run:
+The saved CSVs and labels are already included. You can evaluate them without
+creating a new sample. Follow the [labelling guide](docs/labelling.md) to check
+the initial AI labels, then run:
 
 ```powershell
 .\.venv\Scripts\python.exe src/evaluate.py
 ```
 
-Keep scores and samples fixed during review. A new clone needs the private
-source data and reviewed labels from approved storage to reproduce the report.
+For a new matching run, follow the [matching guide](docs/matching.md).
+`label_pairs.py` creates a blank sample only when review files do not exist.
+It does not choose labels and refuses to replace the included review files.
+
+Keep scores and samples fixed during review. A clone with the Git LFS file
+downloaded includes the source data, scores, and labels needed for evaluation.
 Master-building and the full pipeline entry point remain placeholders.
 
 Use synthetic customer data in committed tests. Logs and committed reports

@@ -161,14 +161,14 @@ def main():
         frame.to_csv(output_dir / f"{name}.csv", index=False, encoding="utf-8", lineterminator="\n")
     review.to_csv(review_dir / "standardisation_review.csv", index=False, encoding="utf-8", lineterminator="\n")
 
-    # Print counts only. Customer values stay in the private CSV files.
+    # Print counts only. Customer values stay in the CSV files.
     print(f"Input customer rows: {len(customers)}")
     print(f"Exact copies removed: {len(customers) - len(prepared)}")
     print(f"Output customer rows: {len(prepared)}")
     print(f"Field issues to review: {len(review)}")
     if not review.empty:
         print(review.groupby(["field", "issue"]).size().to_string())
-    print("Saved prepared data, standardised data, and the private field review.")
+    print("Saved prepared data, standardised data, and the field review.")
 
 
 if __name__ == "__main__":

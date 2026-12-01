@@ -1,7 +1,8 @@
-# Keep the data folder structure without committing customer data.
+# Track the synthetic project CSVs; keep other generated data files local.
 /data/**
 !/data/**/
 !/data/**/.gitkeep
+!/data/**/*.csv
 
 # Local secrets and logs.
 .env

@@ -1,0 +1,5 @@
+# Keep CSV bytes unchanged across operating systems.
+/data/**/*.csv -text
+
+# The full pair-score CSV exceeds GitHub's regular file limit.
+/data/output/pair_scores.csv filter=lfs diff=lfs merge=lfs -text

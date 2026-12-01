@@ -57,7 +57,7 @@ def main():
     print(f"Extra rows: {sum(item['row_count'] - 1 for item in review)}")
     print(f"Groups with identical rows: {sum(item['status'] == 'identical' for item in review)}")
     print(f"Groups with different values: {sum(item['status'] == 'conflicting' for item in review)}")
-    print("Saved private review: data/review/customer_id_review.csv")
+    print("Saved review: data/review/customer_id_review.csv")
 
 
 if __name__ == "__main__":

@@ -365,7 +365,7 @@ def main():
     human.to_csv(destinations[3], index=False, lineterminator="\n")
     print(f"Prepared {len(labelled)} pairs: 50 tuning and 50 evaluation.")
     print("Customer IDs do not overlap between splits. Labels are blank.")
-    print("Saved private review files and blind comparison cards in data/review/.")
+    print("Saved review files and blind comparison cards in data/review/.")
 
 
 if __name__ == "__main__":

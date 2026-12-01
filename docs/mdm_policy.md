@@ -15,14 +15,16 @@ See [Customer preparation](customer_preparation.md) for the result.
 
 ## Ownership and approval
 
+Team: **ASA Tech**.
+
 | Role | Job | Team member |
 | --- | --- | --- |
-| Owner & Lead | Approve each customer group before a merge | To assign |
-| Steward | Review possible matches and explain the decision | To assign |
-| Custodian | Run the code and apply approved decisions | To assign |
-| Quality & Privacy | Check accuracy and keep customer values out of logs | To assign |
+| Owner & Lead | Approve each customer group before a merge | Selim ABOULEILA |
+| Steward | Review possible matches and explain the decision | Adam HAMDI and Selim ABOULEILA |
+| Custodian | Run the code and apply approved decisions | Ayoub TIR |
+| Quality & Privacy | Check accuracy and keep customer values out of logs | Khalil HAOUARI |
 
-Assign team names before recording human approvals. Save each decision in
+Save each decision in
 `data/review/merge_decisions.csv`, with the customer IDs, reason, reviewer,
 approver, dates, and policy version. The choices are `merge`, `keep_separate`,
 or `unsure`. Keep unsure cases separate until they are resolved.

@@ -148,13 +148,15 @@ files stay local. Logs show counts and status messages without customer values.
 | Final outputs | [Master and orders](docs/master_and_orders.md) |
 | Results and limits | [Quality report](docs/quality_report.md) · [Final checks](docs/final_checks.md) |
 
-## Team roles
+## Team
 
-| Role | Main job |
-| --- | --- |
-| Owner & Lead | Own the policy and approve customer merges. |
-| Steward | Review pairs, check labels, and explain decisions. |
-| Custodian | Run the pipeline and build the master and order links. |
-| Quality & Privacy | Check accuracy, field rules, and safe logging. |
+**ASA Tech** · T5 — Golden Record: One Customer, One Truth
 
-Assign team members in the [MDM policy](docs/mdm_policy.md) before human sign-off.
+| Member | Role | Contact |
+| --- | --- | --- |
+| Adam HAMDI | Steward | [adam.hamdi@efrei.net](mailto:adam.hamdi@efrei.net) |
+| Selim ABOULEILA | Owner & Lead + Steward | [selim.abou-leila@efrei.net](mailto:selim.abou-leila@efrei.net) |
+| Ayoub TIR | Custodian | [ayoub.tir@efrei.net](mailto:ayoub.tir@efrei.net) |
+| Khalil HAOUARI | Quality & Privacy | [khalil.haouari@efrei.net](mailto:khalil.haouari@efrei.net) |
+
+See the [MDM policy](docs/mdm_policy.md) for each role's duties and merge approval rules.

@@ -6,7 +6,7 @@ These results do not prove the true precision or recall of the whole dataset.
 ## Method
 
 Splink scored 759,528 pairs from 1,233 customer records. The starting rules
-selected 56 candidate pairs. No people were merged.
+selected 56 candidate pairs. This matching step did not merge people.
 
 We reviewed 100 pairs: all 56 candidates and 44 random outside pairs.
 Candidate-connected customers stayed together. Tuning and evaluation share
@@ -79,3 +79,15 @@ Next, follow the [human-check steps](labelling.md), resolve the unsure cases,
 and rerun evaluation. Update this report before presenting final accuracy.
 Original data is unchanged. The synthetic review CSVs are included in the
 repository; the generated JSON report remains local.
+
+## Demo master checks
+
+The later [group review](group_review.md) approved 53 demo merges and kept
+3 uncertain groups separate. These decisions did not change the 100 reference
+labels or make them human-confirmed. The metrics above remain provisional.
+
+The master contains 1,180 records. All 1,233 old customer IDs have one master
+link. All 5,207 order rows remain; 14 have missing customer references and are
+listed separately. All 22,420 master field values have a source and rule.
+See the [final checks](final_checks.md). These are data integrity checks;
+they do not prove that the AI identity decisions are correct.

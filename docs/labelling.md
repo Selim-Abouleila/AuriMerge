@@ -50,6 +50,8 @@ details. Keep them unsure until a person checks the original values.
 Importing changes only label fields in `data/review/labelled_pairs.csv`.
 It keeps the sampled pairs, tuning/evaluation splits, and weights unchanged.
 Labelling a pair is not approval to merge a customer group.
+The later [group review](group_review.md) records separate AI demo approvals.
+It does not confirm or overwrite these reference labels.
 
 ## Files and reruns
 

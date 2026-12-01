@@ -1,7 +1,8 @@
 # MDM policy
 
-Status: starting rules are defined and pair matching has run. No person merges
-have run. `src/match.py` reads `rules.yaml`. See [Matching](matching.md).
+Status: policy version 2. Matching, group review, and the demo master are ready.
+The build applies 53 recorded AI-assisted demo merge decisions. Human checking
+is still pending. `rules.yaml` holds the matching and field survival rules.
 
 ## Exact-copy rule
 
@@ -21,10 +22,19 @@ See [Customer preparation](customer_preparation.md) for the result.
 | Custodian | Run the code and apply approved decisions | To assign |
 | Quality & Privacy | Check accuracy and keep customer values out of logs | To assign |
 
-Assign names before approving person merges. Save each decision in
+Assign team names before recording human approvals. Save each decision in
 `data/review/merge_decisions.csv`, with the customer IDs, reason, reviewer,
 approver, dates, and policy version. The choices are `merge`, `keep_separate`,
 or `unsure`. Keep unsure cases separate until they are resolved.
+
+For this synthetic project, the request to finish the demo allows `ai_demo`
+approvals. These name the AI reviewer and AI demo approver and always keep
+`human_confirmed=false`. They are not human sign-off. A `human` approval needs
+a named human approver and `human_confirmed=true`.
+
+The decision file also records the approval type, group ID, and a checksum of
+the source records. Reject stale decisions, unknown IDs, and overlapping
+groups. See the [group review](group_review.md) for all 56 decisions.
 
 ## Matching rules
 
@@ -54,19 +64,29 @@ group, including possible conflicts between its members, before a merge.
 
 Automatic person merges are off. The 100-pair review separates tuning and
 evaluation. A threshold suggested from AI-assisted labels is provisional;
-the team must confirm the labels before approving its use. See the
+the team must confirm the labels before treating it as verified accuracy. See the
 [quality report](quality_report.md). Do not tune on evaluation labels.
 
 ## Survivorship
 
-To do in microstep 13: define which value survives for every master field,
-including empty values, conflicts, and ties. Define stable master IDs and keep
-a link to the source records. These rules must exist before building the master.
+Every one of the 19 master fields has a rule in `rules.yaml`. The
+[survivorship guide](survivorship.md) explains blanks, conflicts, and ties.
+Use the most complete cleaned row as the main source. Keep an address together
+from one row. Reject conflicting known birth dates. A false marketing consent
+wins; an unknown consent never becomes true.
+
+`field_provenance.csv` records the rule, sources, and reason for every value,
+including blanks and generated fields. IDs are repeatable for the same groups.
+Adding a smaller source ID to a group can change its master ID.
 
 ## Crosswalk and orders
 
 Map every original customer ID to exactly one existing master ID. Retain the
 original customer ID on orders and add the master ID through the crosswalk.
+Keep every order row, including repeated order IDs. When no customer exists,
+leave `master_id` blank and list the row in `unmatched_orders.csv`.
+See [Master records and orders](master_and_orders.md) and
+[final checks](final_checks.md).
 
 ## Privacy
 

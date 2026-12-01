@@ -1,0 +1,22 @@
+check,status,count,note
+source_schema,pass,13,Raw and prepared customer columns agree.
+exact_copies_only_removed,pass,1233,Prepared data keeps first copies and original values.
+prepared_ids_unique,pass,1233,Prepared customer IDs are unique and nonblank.
+cleaned_originals_preserved,pass,1233,Cleaned data retains the original fields and row order.
+master_schema,pass,19,All 19 master fields are present.
+master_ids_unique,pass,1180,Master IDs are unique and nonblank.
+crosswalk_coverage,pass,1233,Each original customer ID maps exactly once.
+crosswalk_targets,pass,1180,All targets exist and every master is used.
+decision_records_valid,pass,56,"Review records are current, disjoint, and have explicit approval provenance."
+master_memberships,pass,1180,Declared source members agree with the crosswalk.
+approved_groups_only,pass,53,Every approved group is applied and every merged group is approved.
+held_records_separate,pass,6,Unsure and keep-separate records are not merged.
+survivorship_values,pass,22420,"Values follow every field rule, including address bundles and consent."
+provenance_coverage,pass,22420,Every master field has exactly one provenance row.
+provenance_values,pass,22420,"Provenance values, source IDs, reasons, and rule names agree."
+order_schema,pass,10,Orders retain original columns and add link fields.
+every_order_preserved,pass,5207,"All order rows, repeated IDs, values, and row order are retained."
+order_links,pass,5207,Each order links through the crosswalk or is explicitly unmatched.
+unmatched_orders_reported,pass,14,The exception file is exactly the unmatched subset; no master IDs are invented.
+raw_files_unchanged,pass,2,Raw file bytes match the start of this pipeline run.
+frozen_evaluation_inputs_unchanged,pass,2,Saved pair scores and labels match the start of this pipeline run.

@@ -1,5 +1,6 @@
-# Read by src/match.py. Candidate rules select pairs, never approve merges.
-policy_version: 1
+# Read by matching, master building, and final checks.
+# Candidate rules select pairs, never approve merges.
+policy_version: 2
 matching:
   engine: splink
   backend: duckdb
@@ -35,12 +36,15 @@ matching:
 review:
   reviewer_role: Steward
   approver_role: Owner & Lead
+  allowed_approval_types: [ai_demo, human]
+  ai_demo_authorization: user_request_to_complete_synthetic_project
   assigned_people: see_docs_mdm_policy
   decisions: [merge, keep_separate, unsure]
   unsure_action: keep_separate_until_resolved
   approval_required_for_each_customer_group: true
   decision_file: data/review/merge_decisions.csv
   required_fields:
+    - group_id
     - customer_ids
     - decision
     - reason
@@ -49,6 +53,45 @@ review:
     - approver
     - approved_at
     - policy_version
+    - approval_type
+    - human_confirmed
+    - source_fingerprint
 
-# To be defined in microstep 13, before building the customer master.
-survivorship: {}
+# Read by src/build_master.py. Every master field has one rule below.
+survivorship:
+  clean_suffix: _clean
+  empty_result: blank_with_reason
+  conflicting_known_birth_dates: reject_merge
+  anchor:
+    strategy: most_complete_clean_row
+    score_fields: [first_name_clean, last_name_clean, email_clean, phone_clean, birth_date_clean, address_clean, city_clean, postal_code_clean, country_clean, signup_date_clean, marketing_consent_clean, loyalty_tier_clean]
+    tie_break: customer_id_ascending
+  address_bundle:
+    strategy: most_complete_clean_bundle
+    score_fields: [address_clean, city_clean, postal_code_clean, country_clean]
+    tie_break: anchor_rank
+  master_id:
+    key: minimum_customer_id
+    hash: sha256
+    prefix: M_
+    hex_characters: 20
+  fields:
+    master_id: minimum_id_hash
+    customer_id: minimum_customer_id
+    first_name: anchor_clean
+    last_name: anchor_clean
+    email: first_nonempty_clean_by_anchor_rank
+    phone: first_nonempty_clean_by_anchor_rank
+    birth_date: unique_valid_birth_date
+    address: address_bundle_clean
+    city: address_bundle_clean
+    postal_code: address_bundle_clean
+    country: address_bundle_clean
+    signup_date: earliest_known_valid_date
+    marketing_consent: false_wins_true_only_if_all_true
+    loyalty_tier: first_nonempty_clean_by_anchor_rank
+    anchor_customer_id: anchor_customer_id
+    source_customer_ids: sorted_source_ids_json
+    record_count: distinct_source_id_count
+    review_status: group_review_status
+    approval_type: group_approval_type

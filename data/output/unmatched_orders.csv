@@ -1,0 +1,15 @@
+order_id,customer_id,order_date,status,channel,shipping_country,total_amount_eur,source_record,master_id,link_status
+701919,20907,2025-10-21,delivered,mobile_app,FR,21.78,1924,,unmatched
+702292,20183,2025-07-23,delivered,marketplace,DE,156.85,2299,,unmatched
+702906,20814,2026-07-13,delivered,web,FR,49.37,2913,,unmatched
+703007,20689,2025-07-20,shipped,web,FR,489.59,3014,,unmatched
+703150,20537,2026-02-19,returned,mobile_app,FR,278.08,3157,,unmatched
+704031,20948,2026-01-06,delivered,marketplace,FR,149.01,4038,,unmatched
+704288,20365,2025-02-18,delivered,mobile_app,FR,80.38,4295,,unmatched
+704374,20962,2026-05-07,delivered,mobile_app,FR,149.01,4381,,unmatched
+704496,20275,2026-05-17,pending,mobile_app,BE,717.72,4503,,unmatched
+704781,20326,2026-09-10,cancelled,web,FR,138.64,4788,,unmatched
+704784,20780,2025-01-08,shipped,mobile_app,FR,51.49,4791,,unmatched
+704934,20060,2025-07-26,delivered,web,FR,342.24,4941,,unmatched
+704998,20561,2025-12-06,delivered,mobile_app,FR,246.36,5005,,unmatched
+705093,20186,2025-03-05,delivered,mobile_app,FR,165.41,5100,,unmatched

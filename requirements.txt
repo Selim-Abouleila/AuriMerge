@@ -1,2 +1,6 @@
-# Used for loading customer data and removing exact copies.
+# Prepare customer data, run Splink with DuckDB, and read matching rules.
 pandas==2.3.3
+phonenumbers==9.0.44
+splink==5.0.0
+duckdb==2.0.1
+PyYAML==6.0.4

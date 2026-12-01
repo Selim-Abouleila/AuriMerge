@@ -19,6 +19,8 @@ Rows with different IDs or any other different value stay separate.
 
 The output is `data/output/customers_prepared.csv`, with the same 13 columns.
 This is a working file. We have not yet found all duplicate people.
+The script now also creates a separate file with cleaned fields. See
+[Customer standardisation](standardisation.md).
 
 ## Run it
 
@@ -42,4 +44,5 @@ is still 14.
 The CSV files stay private and are ignored by Git. The script prints only
 counts and the output path. Code and documentation can be committed.
 
-Next, we will check and standardise field formats before matching with Splink.
+The [data profile](data_profile.md) and [standardisation](standardisation.md)
+steps are complete. Matching with Splink comes next.

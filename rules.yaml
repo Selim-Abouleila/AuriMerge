@@ -1,9 +1,54 @@
-# Scaffold only. Set rules after inspecting the source schema and labelled pairs.
+# Read by src/match.py. Candidate rules select pairs, never approve merges.
+policy_version: 1
 matching:
-  candidate_rules: []
-  comparisons: []
+  engine: splink
+  backend: duckdb
+  link_type: dedupe_only
+  input_file: data/output/customers_standardised.csv
+  unique_id_column: customer_id
+  empty_strings: convert_to_null_before_matching
+  missing_values: never_count_as_agreement
+
+  # A pair is selected if any rule matches. All fields in a rule must be present.
+  # These rules select pairs to compare; they do not approve a merge.
+  candidate_rules:
+    - exact_fields: [email_clean]
+    - exact_fields: [phone_clean]
+    - exact_fields: [last_name_clean, birth_date_clean]
+    - exact_fields: [first_name_clean, birth_date_clean]
+    - exact_fields: [last_name_clean, postal_code_clean, country_clean]
+    - exact_fields: [first_name_clean, last_name_clean]
+
+  comparisons:
+    exact_fields: [email_clean, phone_clean, birth_date_clean]
+    exact_or_fuzzy_fields: [first_name_clean, last_name_clean, address_clean, city_clean]
+    supporting_fields: [postal_code_clean, country_clean]
+    # One starting similarity band; the narrower 0.95 band had no training cases.
+    fuzzy_thresholds: [0.85]
+
+  auto_merge_enabled: false
   auto_merge_threshold: null
   review_threshold: null
+  shared_contact_or_address_alone: not_enough_to_merge
+  conflicting_known_birth_dates: hold_for_review
 
-# Add one explicit rule for every surviving customer_master field.
+review:
+  reviewer_role: Steward
+  approver_role: Owner & Lead
+  assigned_people: see_docs_mdm_policy
+  decisions: [merge, keep_separate, unsure]
+  unsure_action: keep_separate_until_resolved
+  approval_required_for_each_customer_group: true
+  decision_file: data/review/merge_decisions.csv
+  required_fields:
+    - customer_ids
+    - decision
+    - reason
+    - reviewer
+    - reviewed_at
+    - approver
+    - approved_at
+    - policy_version
+
+# To be defined in microstep 13, before building the customer master.
 survivorship: {}

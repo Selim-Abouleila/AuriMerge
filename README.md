@@ -9,8 +9,14 @@ The raw export and repeated-ID check are complete. See the
 The [customer preparation step](docs/customer_preparation.md) uses pandas to
 remove 8 exact copies, leaving 1,233 working records.
 
-The CSV files stay local in `data/` and are excluded from Git. Field cleaning,
-Splink matching, golden records, and precision/recall evaluation are still to do.
+The [data profile](docs/data_profile.md) and
+[field cleaning](docs/standardisation.md) are complete. Starting matching and
+approval rules are in the [MDM policy](docs/mdm_policy.md) and `rules.yaml`.
+The [Splink matcher](docs/matching.md) now produces 56 candidate pairs.
+The [100-pair AI-assisted review](docs/labelling.md) and
+[provisional quality report](docs/quality_report.md) are ready. Human label
+checks, approved person merges, and golden records are still to do.
+The CSV files stay local in `data/` and are excluded from Git.
 
 ## Structure
 
@@ -26,17 +32,27 @@ aurimerge/
 |   `-- output/              # Prepared customers and later final outputs
 |-- src/
 |   |-- check_customer_ids.py # Check repeated IDs in the raw customer file
-|   |-- standardise.py       # Load text and remove exact row copies
-|   |-- match.py
+|   |-- profile_customers.py # Count missing values and format issues
+|   |-- standardise.py       # Remove exact copies and add cleaned fields
+|   |-- match.py             # Splink scores and the review queue
+|   |-- label_pairs.py       # Sample pairs and import human checks
 |   |-- build_master.py
 |   |-- evaluate.py
 |   `-- pipeline.py
 |-- tests/
+|   |-- test_evaluate.py
+|   |-- test_label_pairs.py
+|   |-- test_match.py
+|   |-- test_standardise.py
 |   `-- test_pipeline.py
 `-- docs/
     |-- customer_preparation.md
+    |-- data_profile.md
+    |-- labelling.md
+    |-- matching.md
     |-- mdm_policy.md
     |-- raw_data.md
+    |-- standardisation.md
     `-- quality_report.md
 ```
 
@@ -78,10 +94,28 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe src/check_customer_ids.py
 .\.venv\Scripts\python.exe src/standardise.py
+.\.venv\Scripts\python.exe src/profile_customers.py
+.\.venv\Scripts\python.exe -m unittest discover -s tests -p "test_*.py"
 ```
 
-The two scripts above work. The other pipeline stages and the test suite are
-still placeholders.
+To create the first matching run and a blank review sample:
+
+```powershell
+.\.venv\Scripts\python.exe src/match.py
+.\.venv\Scripts\python.exe src/label_pairs.py
+```
+
+Sampling never chooses labels automatically and refuses to replace existing
+review files. Our initial AI labels were reviewed separately. Follow the
+[labelling guide](docs/labelling.md) to check them, then run:
+
+```powershell
+.\.venv\Scripts\python.exe src/evaluate.py
+```
+
+Keep scores and samples fixed during review. A new clone needs the private
+source data and reviewed labels from approved storage to reproduce the report.
+Master-building and the full pipeline entry point remain placeholders.
 
 Use synthetic customer data in committed tests. Logs and committed reports
 must contain aggregate counts and metrics without customer names, email

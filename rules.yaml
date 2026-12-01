@@ -1,0 +1,9 @@
+# Scaffold only. Set rules after inspecting the source schema and labelled pairs.
+matching:
+  candidate_rules: []
+  comparisons: []
+  auto_merge_threshold: null
+  review_threshold: null
+
+# Add one explicit rule for every surviving customer_master field.
+survivorship: {}

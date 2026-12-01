@@ -1,0 +1,2 @@
+# Add and pin dependencies when implementing the pipeline.
+# Suggested stack: pandas, Splink with DuckDB, PyYAML, and pytest.

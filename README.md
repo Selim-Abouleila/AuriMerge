@@ -4,9 +4,12 @@ University project: **Golden Record - One Customer, One Truth**.
 Resolve duplicate customer rows into one golden record per person and link
 orders to the resulting master records through an old-ID-to-master-ID crosswalk.
 
-This repository currently contains the project scaffold. Pipeline logic,
-dependencies, matching thresholds, field rules, and evaluation results remain
-to be implemented.
+The first raw data export is complete. See the [raw data guide](docs/raw_data.md)
+for the source tables, column meanings, and first checks. The CSV files stay
+local in `data/raw/` and are excluded from Git.
+
+Pipeline logic, dependencies, matching thresholds, field rules, and evaluation
+results remain to be implemented.
 
 ## Structure
 
@@ -30,6 +33,7 @@ aurimerge/
 |   `-- test_pipeline.py
 `-- docs/
     |-- mdm_policy.md
+    |-- raw_data.md
     `-- quality_report.md
 ```
 
